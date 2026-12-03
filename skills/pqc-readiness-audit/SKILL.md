@@ -10,9 +10,9 @@ description: >
   or wants an inventory of RSA, ECC, JWT, TLS,
   KMS, or certificate usage — even if they only say "crypto audit" or "are we
   quantum-ready." Read-only: does not implement migrations.
-compatibility: Requires Python 3.8+ to run scripts/cbom_scan.py (stdlib only).
+compatibility: Requires Python 3.13+ to run scripts/cbom_scan.py (stdlib only).
 license: Apache-2.0
-allowed-tools: Bash(python3:*) Bash(rg:*) Read
+allowed-tools: Bash(python3 scripts/cbom_scan.py:*) Bash(python3 skills/pqc-readiness-audit/scripts/cbom_scan.py:*) Bash(rg -n:*) Read
 metadata:
   version: "0.1.0"
   source: Universal Coding Agent Prompt for PQC Codebase and Infrastructure Audit

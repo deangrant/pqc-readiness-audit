@@ -1,0 +1,12 @@
+.coverage
+.coverage.*
+lcov.info
+htmlcov/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.venv/
+venv/

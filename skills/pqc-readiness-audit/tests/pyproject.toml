@@ -1,0 +1,5 @@
+[project]
+name = "pqc-readiness-audit-tests"
+version = "0.1.0"
+description = "Nested project marker so crap-py skips scoring test sources"
+requires-python = ">=3.13"
