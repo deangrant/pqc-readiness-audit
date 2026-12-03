@@ -9,7 +9,11 @@ from pathlib import Path
 import pytest
 
 _SCRIPT = (
-    Path(__file__).resolve().parents[1] / "scripts" / "cbom_scan.py"
+    Path(__file__).resolve().parents[1]
+    / "skills"
+    / "pqc-readiness-audit"
+    / "scripts"
+    / "cbom_scan.py"
 )
 
 

@@ -1,6 +1,6 @@
 # Post-quantum cryptography readiness audit
 
-This repository packages an [Agent Skills](https://agentskills.io/specification)-compatible skill that runs a **read-only** post-quantum cryptography (PQC) readiness and crypto-agility audit. The skill builds a cryptographic bill of materials (CBOM), classifies confirmed uses into risk tiers, and fills a phased migration report aimed at ML-KEM, ML-DSA, and SLH-DSA (with hybrid TLS such as X25519MLKEM768). It does **not** modify production code and does **not** declare any system “quantum-safe.”
+This repository packages a coding-agent skill that runs a **read-only** post-quantum cryptography (PQC) readiness and crypto-agility audit. The skill builds a cryptographic bill of materials (CBOM), classifies confirmed uses into risk tiers, and fills a phased migration report aimed at ML-KEM, ML-DSA, and SLH-DSA (with hybrid TLS such as X25519MLKEM768). It does **not** modify production code and does **not** declare any system “quantum-safe.”
 
 Skill version: **0.1.0** (see [`skills/pqc-readiness-audit/SKILL.md`](skills/pqc-readiness-audit/SKILL.md) frontmatter). License: [Apache-2.0](LICENSE).
 
@@ -32,7 +32,7 @@ Skill version: **0.1.0** (see [`skills/pqc-readiness-audit/SKILL.md`](skills/pqc
 ### Prerequisites
 
 - Python **3.13+** (standard library only for the scanner)
-- An Agent Skills–compatible agent if you want the full guided workflow (for example Cursor or another client that loads `SKILL.md`)
+- A coding agent that can load `SKILL.md` if you want the full guided workflow (for example Cursor)
 - Optional: [`rg`](https://github.com/BurntSushi/ripgrep) (ripgrep) for the manual patterns in the CBOM checklist
 
 ### In scope
@@ -108,7 +108,7 @@ Copy or symlink the skill directory into a location your agent discovers at sess
 | ----------------- | ------------ |
 | Project skill (this repo) | `skills/pqc-readiness-audit/` |
 | Cursor project skills | `.cursor/skills/pqc-readiness-audit/` |
-| agentskills.io / VS Code-style | `.agents/skills/pqc-readiness-audit/` |
+| Shared `.agents` skills | `.agents/skills/pqc-readiness-audit/` |
 | Personal Cursor skills | `~/.cursor/skills/pqc-readiness-audit/` |
 
 Example (project-local Cursor skills directory):
@@ -504,13 +504,6 @@ Required sections:
 
 ## Development and validation
 
-Validate skill frontmatter against the Agent Skills reference library:
-
-```bash
-uvx --from skills-ref agentskills validate skills/pqc-readiness-audit
-uvx --from skills-ref agentskills read-properties skills/pqc-readiness-audit
-```
-
 Exercise the scanner locally:
 
 ```bash
@@ -518,12 +511,12 @@ python3 skills/pqc-readiness-audit/scripts/cbom_scan.py --help
 python3 skills/pqc-readiness-audit/scripts/cbom_scan.py /path/to/fixture --limit 10
 ```
 
-When you extend `RULES` in `cbom_scan.py`:
+When you extend detection rules in `cbom_scan.py`:
 
 1. Keep patterns specific enough to avoid obvious false positives (see the `TLS<1.2` negative lookahead for `TLSv1.2`).
 2. Set `suggested_tier` to a starting hint only; documentation must still require human confirmation.
 3. Update the detection-rules table in this README to match.
-4. Re-run `agentskills validate` if you change `SKILL.md` frontmatter.
+4. Confirm `SKILL.md` frontmatter still describes when agents should load the skill.
 
 Running the script may create a local `scripts/__pycache__/` directory; treat it as build residue, not part of the published skill layout.
 

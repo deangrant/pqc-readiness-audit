@@ -14,6 +14,7 @@ compatibility: Requires Python 3.13+ to run scripts/cbom_scan.py (stdlib only).
 license: Apache-2.0
 allowed-tools: Bash(python3 scripts/cbom_scan.py:*) Bash(python3 skills/pqc-readiness-audit/scripts/cbom_scan.py:*) Bash(rg -n:*) Read
 metadata:
+  author: 9986059+deangrant@users.noreply.github.com
   version: "0.1.0"
   source: Universal Coding Agent Prompt for PQC Codebase and Infrastructure Audit
 ---
