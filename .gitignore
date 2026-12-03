@@ -1,12 +1,43 @@
+# Coverage
 .coverage
 .coverage.*
 lcov.info
 htmlcov/
+
+# Python caches
 .pytest_cache/
 __pycache__/
 *.py[cod]
 .ruff_cache/
 .mypy_cache/
+
+# Virtualenvs / package metadata
 *.egg-info/
 .venv/
 venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / local env
+.env
+.env.*
+
+# Packaging
+build/
+dist/
+.eggs/
+*.egg
+
+# Extra tool envs / coverage formats
+.tox/
+.nox/
+coverage.xml
+
+# CBOM scanner local reports (README default)
+cbom-leads.json
+
+# Local agent / editor state
+.cursor/
+.claude/
